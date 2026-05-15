@@ -24,7 +24,7 @@ import os
 # =====================================================
 
 # # libra
-# libra_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings'
+# libra_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings'
 # # x1 = load_from_disk(os.path.join(libra_dir, 'train_set'))
 # x2 = load_from_disk(os.path.join(libra_dir, 'test_set'))
 # # x = concatenate_datasets([x1, x2])
@@ -40,7 +40,7 @@ import os
 # adata.obsm['X_libra_TNFa'] = np.array(x['TNFa'])
 
 
-# expr_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/baselines/log_expr/embeddings'
+# expr_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/baselines/log_expr/embeddings'
 # # expr1 = load_from_disk(os.path.join(expr_dir, 'train_set'))
 # expr2 = load_from_disk(os.path.join(expr_dir, 'test_set'))
 # # expr = concatenate_datasets([expr1, expr2])

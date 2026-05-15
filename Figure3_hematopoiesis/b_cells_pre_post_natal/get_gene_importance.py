@@ -1,13 +1,13 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 import numpy as np
 from datasets import load_from_disk
-from gplearner.Utils.utils import dataset_pivot_longer
+from tripso.Utils.utils import dataset_pivot_longer
 import shutil
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/run_1_by_study' 
+root_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study' 
 output_dir = os.path.join(root_dir, "output_global")
 target_dir = os.path.join(output_dir, 'DCA_lymphoid/IKZF1_repeat')
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -20,7 +20,7 @@ def write_gene_embeddings(gp):
     # (1) in CD34 atlas
     data_dir = os.path.join(root_dir, '../data/processed/cd34')
 
-    gp_downstream = gplearner.gpEval(
+    gp_downstream = tripso.gpEval(
         dataset_path=data_dir,
         gpdb_path=gpdb_path,
         output_dir=output_dir,
@@ -58,7 +58,7 @@ def write_gene_embeddings(gp):
     # (2) in MNC
     data_dir = os.path.join(root_dir, '../data/processed/mnc')
 
-    gp_downstream = gplearner.gpEval(
+    gp_downstream = tripso.gpEval(
         dataset_path=data_dir,
         gpdb_path=gpdb_path,
         output_dir=output_dir,

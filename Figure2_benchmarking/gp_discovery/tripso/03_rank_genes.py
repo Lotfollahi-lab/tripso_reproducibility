@@ -46,7 +46,7 @@ def rank_genes_by_attention(
 
     # Load expression data with cell annotations
     expr = sc.read_h5ad(
-        '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/05_gpfinder/benchmark_repeat/Jiang_log_norm.h5ad'
+        'tripso_reproducibility/05_gpfinder/benchmark_repeat/Jiang_log_norm.h5ad'
     )
     # Subset expression data to match cells in attention data
     expr = expr[attn.obs["idx"].values, :]

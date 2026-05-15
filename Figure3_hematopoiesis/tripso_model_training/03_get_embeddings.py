@@ -1,10 +1,10 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_base") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -78,7 +78,7 @@ output_dir = os.path.join(root_dir, "output_global")
 ########################################################
 
 
-gp_downstream = gplearner.gpEval(
+gp_downstream = tripso.gpEval(
     dataset_path=data_dir,
     gpdb_path=gpdb_path,
     output_dir=output_dir,
@@ -87,4 +87,4 @@ gp_downstream = gplearner.gpEval(
     seed = 2,
 )
 
-gp_downstream.test_random_baseline('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/data/processed/joint_gp_genes.h5ad')
+gp_downstream.test_random_baseline('tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/joint_gp_genes.h5ad')

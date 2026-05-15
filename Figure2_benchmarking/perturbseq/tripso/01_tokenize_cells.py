@@ -6,13 +6,13 @@ import pandas as pd
 
 
 # -------------------------------------------------------
-# Prepare gpformer
+# Prepare tripso
 # -------------------------------------------------------
 
-import gplearner 
+import tripso 
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq' 
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq' 
 
 gpdb = pd.read_csv('../gpdb_progeny_200.csv')
 
@@ -29,7 +29,7 @@ hvg = adata[:, adata.var['highly_variable']].var_names
 genes_to_keep = set(hvg) | gp_genes
 
 # load data and preprocess
-gplearner.pp_and_tokenize(root_dir=root_dir,
+tripso.pp_and_tokenize(root_dir=root_dir,
                           adata_path = 'data/Jiang.h5ad',
                           vars_to_keep= ['target_pathway', 'cell_type', 'gene', 'guide', 'Batch_info', 'mixscale_score', 'sample_ID'],
                           batch_keys = 'Batch_info',

@@ -23,11 +23,11 @@ torch.manual_seed(0)
 # Load gene set dictionary
 ################################################
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/spectra/spectra_1' 
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/spectra/spectra_1' 
 os.chdir(root_dir)
 
 gpdb = pd.read_csv(
-    '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_progeny_200.csv'
+    'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_progeny_200.csv'
     )
 
 gpdb = gpdb.drop(columns = ['Trail'])
@@ -54,7 +54,7 @@ obs_key = 'cell_type' #indicat the column name for the dataframe in adata.obs wh
 # nb if using cell-type specific markers these need to match those in gene set dictionary
 
 adata_ctrl = sc.read_h5ad(
-    '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad'
+    'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad'
 )
 
 genes_to_keep = adata_ctrl.var_names

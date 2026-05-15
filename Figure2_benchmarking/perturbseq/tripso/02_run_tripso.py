@@ -1,14 +1,14 @@
 import argparse
 import os
 import pandas as pd
-import gplearner
+import tripso
 
 # Constants for directory paths
 ROOT_DIR = (
-    "/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1"
+    "tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1"
 )
 DATA_DIR = (
-    "/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_dataset"
+    "tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_dataset"
 )
 
 # GPDB settings
@@ -82,7 +82,7 @@ def main():
     }
 
     # Train the model
-    gplearner.train(
+    tripso.train(
         dataset_path=DATA_DIR,
         gpdb_path=GPDB_PATH,
         output_dir=os.path.join(ROOT_DIR, args.output_dir),
@@ -104,7 +104,7 @@ def main():
         data_seed=0,
         all_genes=ALL_GENES,
         gp_latent_size=args.gp_latent_size,
-        use_gf_embeddings="gf-12L-95M-i4096",
+        use_gene_embeddings="gf-12L-95M-i4096",
         use_flash=True,
         condition_on_length=False,
         use_pos_emb="sin_cos",
@@ -116,7 +116,7 @@ def main():
     # --------------- Global model ----------------
     
     # train model
-    gplearner.train(
+    tripso.train(
         dataset_path= DATA_DIR,
         gpdb_path= GPDB_PATH,
         output_dir= os.path.join(ROOT_DIR, 'output_global'),
@@ -138,7 +138,7 @@ def main():
         precision = 'bf16-mixed',
         fm_encoder_pkg = 'from_scratch',
         bert_config = config_dict,
-        use_gf_embeddings = 'gf-12L-95M-i4096',
+        use_gene_embeddings = 'gf-12L-95M-i4096',
         seed = 0, 
         data_seed = 0,
         all_genes = ALL_GENES,
@@ -151,7 +151,7 @@ def main():
     
     # ---------------- Evaluation ----------------
     
-    gp_downstream = gplearner.gpEval(
+    gp_downstream = tripso.gpEval(
         dataset_path=DATA_DIR,
         gpdb_path=GPDB_PATH,
         output_dir=os.path.join(ROOT_DIR, 'output_global'),

@@ -1,12 +1,12 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 import numpy as np
 import shutil
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_global") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -14,7 +14,7 @@ gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
 
 gpdb = pd.read_csv(gpdb_path)
 
-target_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/run_1_by_study/output_global/gene_embedding_analysis'
+target_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study/output_global/gene_embedding_analysis'
 
 
 for gp in ['PI3K']:
@@ -24,7 +24,7 @@ for gp in ['PI3K']:
     # # (1) in CD34 atlas
     # data_dir = os.path.join(root_dir, '../data/processed/cd34')
     
-    # gp_downstream = gplearner.gpEval(
+    # gp_downstream = tripso.gpEval(
     #     dataset_path=data_dir,
     #     gpdb_path=gpdb_path,
     #     output_dir=output_dir,
@@ -60,7 +60,7 @@ for gp in ['PI3K']:
     # (2) in vitro
     data_dir = os.path.join(root_dir, '../data/processed/sakurai_hsc')
     
-    gp_downstream = gplearner.gpEval(
+    gp_downstream = tripso.gpEval(
         dataset_path=data_dir,
         gpdb_path=gpdb_path,
         output_dir=output_dir,

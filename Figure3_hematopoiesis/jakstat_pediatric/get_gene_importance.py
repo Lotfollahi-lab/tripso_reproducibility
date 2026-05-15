@@ -1,12 +1,12 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 import numpy as np
 import shutil
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/run_1_by_study'
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_global") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -14,7 +14,7 @@ gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
 
 gpdb = pd.read_csv(gpdb_path)
 
-target_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/run_1_by_study/output_global/jakstat_genes'
+target_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study/output_global/jakstat_genes'
 
 
 for gp in ['JAK-STAT']:
@@ -23,7 +23,7 @@ for gp in ['JAK-STAT']:
     # (1) in CD34 atlas
     data_dir = os.path.join(root_dir, '../data/processed/cd34')
     
-    gp_downstream = gplearner.gpEval(
+    gp_downstream = tripso.gpEval(
         dataset_path=data_dir,
         gpdb_path=gpdb_path,
         output_dir=output_dir,

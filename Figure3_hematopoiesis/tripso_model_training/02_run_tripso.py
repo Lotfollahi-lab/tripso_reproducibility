@@ -1,10 +1,10 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/run_1_by_study'
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_base") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -58,7 +58,7 @@ config_dict = {
 }
 
 # # train model
-# gplearner.train(
+# tripso.train(
 #     dataset_path=data_dir,
 #     gpdb_path=gpdb_path,
 #     output_dir=output_dir,
@@ -83,7 +83,7 @@ config_dict = {
 #     data_seed = 2,
 #     all_genes = all_genes,
 #     gp_latent_size = 256,
-#     use_gf_embeddings = 'gf-12L-95M-i4096',
+#     use_gene_embeddings = 'gf-12L-95M-i4096',
 #     use_flash = True,
 #     condition_on_length = False,
 #     use_pos_emb = 'sin_cos',  
@@ -111,7 +111,7 @@ path_to_base_model = os.path.join(root_dir, 'output_base')
 output_dir = os.path.join(root_dir, "output_global")
 
 # # train model
-# gplearner.train(
+# tripso.train(
 #     dataset_path=data_dir,
 #     gpdb_path=gpdb_path,
 #     output_dir=output_dir,
@@ -135,7 +135,7 @@ output_dir = os.path.join(root_dir, "output_global")
 #     precision = 'bf16-mixed',
 #     fm_encoder_pkg = 'from_scratch',
 #     bert_config = config_dict,
-#     use_gf_embeddings = 'gf-12L-95M-i4096',
+#     use_gene_embeddings = 'gf-12L-95M-i4096',
 #     seed = 0, 
 #     data_seed = 2,
 #     all_genes = all_genes,
@@ -152,7 +152,7 @@ output_dir = os.path.join(root_dir, "output_global")
 ########################################################
 
 
-gp_downstream = gplearner.gpEval(
+gp_downstream = tripso.gpEval(
     dataset_path=data_dir,
     gpdb_path=gpdb_path,
     output_dir=output_dir,
@@ -171,7 +171,7 @@ gp_downstream = gplearner.gpEval(
 # generate GP importance scores
 #######################################################
 
-from gplearner.Evaluate.downstream import gpAblationEval
+from tripso.Evaluate.downstream import gpAblationEval
 
 # Directory paths for loading/saving 
 output_dir = os.path.join(root_dir, "output_global/ablation")

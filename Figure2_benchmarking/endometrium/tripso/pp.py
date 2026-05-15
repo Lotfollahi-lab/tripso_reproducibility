@@ -4,7 +4,7 @@ from geneformer import ENSEMBL_MAPPING_FILE, GENE_MEDIAN_FILE, TOKEN_DICTIONARY_
 import os
 import pandas as pd
 
-adata = sc.read_h5ad('/nfs/team292/mm58/HECA/cellxgene_objects/endometriumAtlasV2_cells_with_counts.h5ad')
+adata = sc.read_h5ad('cellxgene_objects/endometriumAtlasV2_cells_with_counts.h5ad')
 adata.X = adata.layers['counts']
 
 # for converting between gene formats
@@ -52,13 +52,13 @@ os.makedirs('data', exist_ok=True)
 adata.write_h5ad('data/processed/heca.h5ad')
 
 # -------------------------------------------------------
-# Prepare gpformer
+# Prepare tripso
 # -------------------------------------------------------
 
-import gplearner 
+import tripso 
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium' 
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium' 
 
 gpdb = pd.read_csv('../gpdb_progeny_200.csv')
 
@@ -67,13 +67,13 @@ for g in gpdb.columns:
     if g != 'Trail':
         gp_genes.update(set(gpdb[g].dropna().values))
 
-adata = sc.read_h5ad('/nfs/team292/lg18/endometriosis/cellxgene_objects/endometriumAtlasV2_cells.h5ad')
+adata = sc.read_h5ad('cellxgene_objects/endometriumAtlasV2_cells.h5ad')
 hvg = adata[:, adata.var['highly_variable']].var_names
 
 genes_to_keep = set(hvg) | gp_genes
 
 # load data and preprocess
-gplearner.pp_and_tokenize(root_dir=root_dir,
+tripso.pp_and_tokenize(root_dir=root_dir,
                           adata_path = os.path.join(root_dir, 'data/processed/heca.h5ad'),
                           vars_to_keep = ["celltype", "n_counts", 'Binary Stage', 'Group', 'Endometriosis_stage', 'Hormonal treatment', 'lineage'],
                           cov_to_encode = ["celltype", 'Binary Stage', 'Endometriosis_stage', 'lineage'],

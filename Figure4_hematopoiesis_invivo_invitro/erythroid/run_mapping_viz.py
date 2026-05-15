@@ -7,13 +7,13 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import anndata as ad
 from datasets import load_from_disk, concatenate_datasets
-from gplearner.Evaluate.optimal_transport import (
+from tripso.Evaluate.optimal_transport import (
     compute_centroid_mapping,
     make_contingency_table,
     plot_umap_with_centroids
 )
 
-from gplearner.Utils.utils import sample_cells
+from tripso.Utils.utils import sample_cells
 
 import matplotlib
 matplotlib.rcParams['pdf.fonttype'] = 42
@@ -208,7 +208,7 @@ def main():
     
     args = parser.parse_args()
     
-    gpdb = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/gpdb_tf.csv')
+    gpdb = pd.read_csv('tripso_reproducibility/04.4_HSC_fix_hvg/gpdb_tf.csv')
     gpx = ['gene_encoder_cls', 'cell_token'] + gpdb.columns.tolist()
     
     if not os.path.exists(args.output_dir):

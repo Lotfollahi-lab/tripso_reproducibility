@@ -18,11 +18,11 @@ torch.manual_seed(0)
 # Load the data
 ######################################
 
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium'
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/expimap/expimap_1'
+data_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/expimap/expimap_1'
 
 # GP genes and HVG
-adata_full = sc.read_h5ad('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad')
+adata_full = sc.read_h5ad('tripso_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad')
 
 ######################################
 # Load the GP
@@ -50,8 +50,8 @@ adata_full._inplace_subset_var(adata_full.varm['I'].sum(1)>0)
 # Split into train and test set
 # Split into train and test set 
 from datasets import load_from_disk
-x_train = load_from_disk('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/run_1/output_global/embeddings/train_set')
-x_test = load_from_disk('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/run_1/output_global/embeddings/test_set')
+x_train = load_from_disk('tripso_reproducibility/02.1_benchmarking_repeat/endometrium/run_1/output_global/embeddings/train_set')
+x_test = load_from_disk('tripso_reproducibility/02.1_benchmarking_repeat/endometrium/run_1/output_global/embeddings/test_set')
 
 adata = adata_full[adata_full.obs.index.isin(x_train['idx'])]
 adata_test = adata_full[adata_full.obs.index.isin(x_test['idx'])]

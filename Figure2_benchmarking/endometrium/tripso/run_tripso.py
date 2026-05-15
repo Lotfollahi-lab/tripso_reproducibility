@@ -1,18 +1,18 @@
-import gplearner
+import tripso
 import os
 import pandas as pd
 
 # Directory paths for loading/saving 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/run_1' 
-data_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_dataset' 
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/run_1' 
+data_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_dataset' 
 
 output_dir = os.path.join(root_dir, "output_base") 
-gpdb_path = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_progeny_200.csv'
+gpdb_path = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_progeny_200.csv'
 
 gpdb = pd.read_csv(gpdb_path)
 gp_inputs = [g for g in list(gpdb.columns) if g != 'Trail']
 
-gpdb_with_hvg = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_with_hvg.csv')
+gpdb_with_hvg = pd.read_csv('tripso_reproducibility/02.1_benchmarking_repeat/endometrium/gpdb_with_hvg.csv')
 all_gp_genes = set()
 for gp in gp_inputs:
     all_gp_genes.update(set(gpdb_with_hvg[gp].dropna().tolist()))
@@ -52,40 +52,40 @@ config_dict = {
     'max_seq_len': len(all_genes),
 }
 
-# # train model
-# gplearner.train(
-#     dataset_path=data_dir,
-#     gpdb_path=gpdb_path,
-#     output_dir=output_dir,
-#     batch_size=batch_size,
-#     mgm=mgm,
-#     tissue=tissue,
-#     model_type=model_type,
-#     n_heads=n_heads,
-#     n_epochs=n_epochs,
-#     # use_flash = True,
-#     n_blocks = n_blocks,
-#     weight_decay = weight_decay,
-#     lr_scheduler = lr_scheduler,
-#     sampler = 'weighted',
-#     sample_by = 'celltype',
-#     precision = 'bf16-mixed',
-#     fm_encoder_pkg = 'from_scratch',
-#     bert_config = config_dict,
-#     lr = lr,
-#     use_l2_norm = False,
-#     seed = 0, 
-#     data_seed = 2,
-#     all_genes = all_genes,
-#     gp_latent_size = 256,
-#     use_gf_embeddings = 'gf-12L-95M-i4096',
-#     gp_inputs = gp_inputs,
-#     use_flash = True,
-#     condition_on_length = False,
-#     use_pos_emb = 'sin_cos',  
-#     warmup = 10,    
-#     init_sparsity = 0
-# )
+# train model
+tripso.train(
+    dataset_path=data_dir,
+    gpdb_path=gpdb_path,
+    output_dir=output_dir,
+    batch_size=batch_size,
+    mgm=mgm,
+    tissue=tissue,
+    model_type=model_type,
+    n_heads=n_heads,
+    n_epochs=n_epochs,
+    # use_flash = True,
+    n_blocks = n_blocks,
+    weight_decay = weight_decay,
+    lr_scheduler = lr_scheduler,
+    sampler = 'weighted',
+    sample_by = 'celltype',
+    precision = 'bf16-mixed',
+    fm_encoder_pkg = 'from_scratch',
+    bert_config = config_dict,
+    lr = lr,
+    use_l2_norm = False,
+    seed = 0, 
+    data_seed = 2,
+    all_genes = all_genes,
+    gp_latent_size = 256,
+    use_gene_embeddings = 'gf-12L-95M-i4096',
+    gp_inputs = gp_inputs,
+    use_flash = True,
+    condition_on_length = False,
+    use_pos_emb = 'sin_cos',  
+    warmup = 10,    
+    init_sparsity = 0
+)
 
 # raise ValueError('done')
 
@@ -105,40 +105,40 @@ path_to_base_model = os.path.join(root_dir, 'output_base')
 
 output_dir = os.path.join(root_dir, "output_global")
 
-# # train model
-# gplearner.train(
-#     dataset_path=data_dir,
-#     gpdb_path=gpdb_path,
-#     output_dir=output_dir,
-#     batch_size=batch_size,
-#     mgm=mgm,
-#     tissue=tissue,
-#     model_type=model_type,
-#     n_heads=n_heads,
-#     n_epochs=n_epochs,
-#     n_blocks=n_blocks,
-#     global_loss = global_loss,
-#     reconstruction_loss = reconstruction_loss,
-#     global_training = 'sequential',
-#     global_attn_heads = global_attn_heads,
-#     adata_path = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad',
-#     path_to_base_model = path_to_base_model,
-#     lr = 1e-3,
-#     sampler = 'weighted',
-#     sample_by = 'celltype',
-#     weight_decay = weight_decay,
-#     gp_inputs = gp_inputs,
-#     precision = 'bf16-mixed',
-#     fm_encoder_pkg = 'from_scratch',
-#     bert_config = config_dict,
-#     use_gf_embeddings = 'gf-12L-95M-i4096',
-#     seed = 0, 
-#     data_seed = 2,
-#     all_genes = all_genes,
-#     gp_latent_size = 256,
-#     global_attn_dropout = 0.2,
-#     # resume_training = True
-# )
+# train model
+tripso.train(
+    dataset_path=data_dir,
+    gpdb_path=gpdb_path,
+    output_dir=output_dir,
+    batch_size=batch_size,
+    mgm=mgm,
+    tissue=tissue,
+    model_type=model_type,
+    n_heads=n_heads,
+    n_epochs=n_epochs,
+    n_blocks=n_blocks,
+    global_loss = global_loss,
+    reconstruction_loss = reconstruction_loss,
+    global_training = 'sequential',
+    global_attn_heads = global_attn_heads,
+    adata_path = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/data/processed/input_h5ad/endometrium_gp_genes.h5ad',
+    path_to_base_model = path_to_base_model,
+    lr = 1e-3,
+    sampler = 'weighted',
+    sample_by = 'celltype',
+    weight_decay = weight_decay,
+    gp_inputs = gp_inputs,
+    precision = 'bf16-mixed',
+    fm_encoder_pkg = 'from_scratch',
+    bert_config = config_dict,
+    use_gene_embeddings = 'gf-12L-95M-i4096',
+    seed = 0, 
+    data_seed = 2,
+    all_genes = all_genes,
+    gp_latent_size = 256,
+    global_attn_dropout = 0.2,
+    # resume_training = True
+)
 
 # raise ValueError('done training')
 
@@ -147,7 +147,7 @@ output_dir = os.path.join(root_dir, "output_global")
 # Downstream evaluation
 ########################################################
 
-gp_downstream = gplearner.gpEval(
+gp_downstream = tripso.gpEval(
     dataset_path=data_dir,
     gpdb_path=gpdb_path,
     output_dir=output_dir,

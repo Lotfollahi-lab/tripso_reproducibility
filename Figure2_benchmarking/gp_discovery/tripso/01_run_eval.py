@@ -1,8 +1,8 @@
 import argparse
 import os
 import pandas as pd
-import gplearner
-from gplearner.Train.training_flexi import run_training_from_select_gps
+import tripso
+from tripso.Train.training_flexi import run_training_from_select_gps
 
 # Model training parameters
 TISSUE = "pert"
@@ -52,7 +52,7 @@ def main():
     
     # only run eval if ckpt exists
     if os.path.exists(os.path.join(GPFINDER_DIR, "checkpoints/last.ckpt")):
-        gp_downstream = gplearner.gpEval(
+        gp_downstream = tripso.gpEval(
             dataset_path=dataset_fn,
             gpdb_path=GPDB_NEW,
             output_dir=GPFINDER_DIR,

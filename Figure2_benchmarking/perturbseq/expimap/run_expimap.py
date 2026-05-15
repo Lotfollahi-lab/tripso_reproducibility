@@ -19,10 +19,10 @@ torch.manual_seed(2020)
 # Load the data
 ######################################
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/expimap/run_1'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/expimap/run_1'
 
 # counts: union of HVG and GP genes 
-adata_full = sc.read_h5ad('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_h5ad/perturbseq_gp_genes.h5ad')
+adata_full = sc.read_h5ad('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_h5ad/perturbseq_gp_genes.h5ad')
 # convert to float32 for pytorch
 adata_full.X = adata_full.X.astype(np.float32)
 
@@ -31,7 +31,7 @@ adata_full.X = adata_full.X.astype(np.float32)
 ######################################
 
 # convert database to .gmt format
-gpdb = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv')
+gpdb = pd.read_csv('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv')
 
 # remove spaces in columns for annotation function
 gpdb.columns = [c.replace(" ", "_") for c in gpdb.columns]
@@ -49,8 +49,8 @@ adata_full._inplace_subset_var(adata_full.varm['I'].sum(1)>0)
 
 # Split into train and test set 
 from datasets import load_from_disk
-x_train = load_from_disk('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings/train_set')
-x_test = load_from_disk('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings/test_set')
+x_train = load_from_disk('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings/train_set')
+x_test = load_from_disk('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/run_1/output_global/embeddings/test_set')
 
 adata = adata_full[adata_full.obs.index.isin(x_train['idx'])]
 adata_test = adata_full[adata_full.obs.index.isin(x_test['idx'])]

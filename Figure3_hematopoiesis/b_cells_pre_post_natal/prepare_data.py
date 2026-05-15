@@ -28,8 +28,8 @@ adata = adata[adata.obs['study'].str.contains('Isobe')]
 adata.obs['donor'] = adata.obs['donor_tissue'].str.extract(r'^([^_]+)')
 
 # use updated labels
-cd34 = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/data/raw/CD34_annotations.csv', index_col = 0)
-mnc = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc/data/raw/MNC_cell_types.csv', index_col = 0)
+cd34 = pd.read_csv('tripso_reproducibility/04.5_HSC_post_qc/data/raw/CD34_annotations.csv', index_col = 0)
+mnc = pd.read_csv('tripso_reproducibility/04.5_HSC_post_qc/data/raw/MNC_cell_types.csv', index_col = 0)
 cell_labels = pd.concat([cd34, mnc])
 
 adata.obs = adata.obs.join(cell_labels)

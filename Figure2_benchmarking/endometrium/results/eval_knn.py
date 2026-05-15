@@ -2,8 +2,8 @@
 # Run kNN evaluation
 ##############################################
 
-from gplearner.Utils.utils import encode_labels_h5ad
-from gplearner.Evaluate.downstream import calc_eval_metrics
+from tripso.Utils.utils import encode_labels_h5ad
+from tripso.Evaluate.downstream import calc_eval_metrics
 import os
 import scanpy as sc
 from datasets import load_from_disk
@@ -15,7 +15,7 @@ from sklearn import preprocessing
 # set seed
 np.random.seed(0)
 
-def pp_gpformer(data, gp, y, obs_cols, filter_var, str_to_match,):
+def pp_tripso(data, gp, y, obs_cols, filter_var, str_to_match,):
     adata = sc.AnnData(
         X = np.array(data[gp]),
         obs = data.select_columns(obs_cols).to_pandas()
@@ -46,19 +46,19 @@ def pp_scalar(adata, gp, filter_var, str_to_match, idx_to_keep = None):
 
     
 
-def run_endometrium_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer', train_idx = None, test_idx = None):
-    if model_family == 'gpformer':
+def run_endometrium_evaluation(embedding_dir, out_dir_label, model_family = 'tripso', train_idx = None, test_idx = None):
+    if model_family == 'tripso':
         train_set = load_from_disk(os.path.join(embedding_dir, 'embeddings/train_set')).shuffle(seed = 0) 
         test_set = load_from_disk(os.path.join(embedding_dir, 'embeddings/test_set')).shuffle(seed = 0) 
         
-        wnt_train = pp_gpformer(train_set, 
+        wnt_train = pp_tripso(train_set, 
                                 'WNT', 
                                 'celltype', 
                                 ['idx', 'celltype', 'lineage', 'Binary Stage', 'TGFb_num_genes', 'Endometriosis_stage'], 
                                 'celltype',
                                 'Glandular|Luminal|Ciliated')
         
-        wnt_test = pp_gpformer(test_set,
+        wnt_test = pp_tripso(test_set,
                                'WNT',
                                'celltype',
                                ['idx', 'celltype', 'lineage', 'Binary Stage', 'TGFb_num_genes', 'Endometriosis_stage'],
@@ -66,7 +66,7 @@ def run_endometrium_evaluation(embedding_dir, out_dir_label, model_family = 'gpf
                                'Glandular|Luminal|Ciliated'
         )
         
-        tgf_train = pp_gpformer(train_set,
+        tgf_train = pp_tripso(train_set,
                                 'TGFb',
                                 'Binary Stage',
                                 ['idx', 'celltype', 'lineage', 'Binary Stage', 'TGFb_num_genes', 'Endometriosis_stage'],
@@ -74,7 +74,7 @@ def run_endometrium_evaluation(embedding_dir, out_dir_label, model_family = 'gpf
                                 'Mesenchymal'
         )
         
-        tgf_test = pp_gpformer(test_set,
+        tgf_test = pp_tripso(test_set,
                                'TGFb',
                                'Binary Stage',
                                ['idx', 'celltype', 'lineage', 'Binary Stage', 'TGFb_num_genes', 'Endometriosis_stage'],
@@ -343,7 +343,7 @@ def run_endometrium_evaluation(embedding_dir, out_dir_label, model_family = 'gpf
 ##############################################
 
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/endometrium/evaluation_metrics'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/endometrium/evaluation_metrics'
 
 emb = load_from_disk(os.path.join(root_dir, '../run_1/output_global/embeddings/train_set'))
 train_idx = emb['idx']

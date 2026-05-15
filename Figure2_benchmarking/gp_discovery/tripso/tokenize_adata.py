@@ -4,7 +4,7 @@ import os
 import re
 import click
 import shutil
-import gplearner 
+import tripso 
 
 import pandas as pd
 
@@ -57,7 +57,7 @@ def tokenize_dataset(
         )
     
     # Tokenize
-    gplearner.pp_and_tokenize(
+    tripso.pp_and_tokenize(
         root_dir=output_dir,
         adata_path=adata_fn,
         vars_to_keep=vars_to_keep + ['batch_key'],

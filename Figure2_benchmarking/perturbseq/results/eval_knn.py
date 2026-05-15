@@ -2,8 +2,8 @@
 # Run kNN evaluation
 ##############################################
 
-from gplearner.Utils.utils import encode_labels_h5ad
-from gplearner.Evaluate.downstream import calc_eval_metrics
+from tripso.Utils.utils import encode_labels_h5ad
+from tripso.Evaluate.downstream import calc_eval_metrics
 import os
 import scanpy as sc
 from datasets import load_from_disk
@@ -15,7 +15,7 @@ from sklearn import preprocessing
 # set seed
 np.random.seed(0)
 
-def pp_gpformer(data, gp, y, obs_cols, filter_var = None, str_to_match = None):
+def pp_tripso(data, gp, y, obs_cols, filter_var = None, str_to_match = None):
     adata = sc.AnnData(
         X = np.array(data[gp]),
         obs = data.select_columns(obs_cols).to_pandas()
@@ -99,12 +99,12 @@ def do_gene_eval(topk_genes, adata_train_in, adata_test_in, gp, out_dir_label, k
 
 
 
-def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer', train_idx = None, test_idx = None):
-    if model_family == 'gpformer':
+def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'tripso', train_idx = None, test_idx = None):
+    if model_family == 'tripso':
         train_set = load_from_disk(os.path.join(embedding_dir, 'embeddings/train_set')).shuffle(seed = 0) 
         test_set = load_from_disk(os.path.join(embedding_dir, 'embeddings/test_set')).shuffle(seed = 0) 
         
-        tnf_train = pp_gpformer(train_set, 
+        tnf_train = pp_tripso(train_set, 
                                 'TNFa', 
                                 'target_pathway', 
                                 ['idx', 'target_pathway', 'gene']
@@ -115,7 +115,7 @@ def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer
         conversion_df = tnf_train.obs[['target_pathway', 'target_pathway_id']].drop_duplicates()
         conversion_dict = {k: v for k, v in zip(conversion_df['target_pathway'], conversion_df['target_pathway_id'])}
         
-        tnf_test = pp_gpformer(test_set,
+        tnf_test = pp_tripso(test_set,
                                'TNFa',
                                'target_pathway',
                                ['idx', 'target_pathway', 'gene']
@@ -123,7 +123,7 @@ def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer
         
         tnf_test.obs['target_pathway_id'] = tnf_test.obs['target_pathway'].map(conversion_dict)
         
-        tgf_train = pp_gpformer(train_set,
+        tgf_train = pp_tripso(train_set,
                                 'TGFb',
                                 'target_pathway',
                                 ['idx',  'target_pathway', 'gene']
@@ -133,7 +133,7 @@ def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer
         conversion_df = tgf_train.obs[['target_pathway', 'target_pathway_id']].drop_duplicates()
         conversion_dict = {k: v for k, v in zip(conversion_df['target_pathway'], conversion_df['target_pathway_id'])}
         
-        tgf_test = pp_gpformer(test_set,
+        tgf_test = pp_tripso(test_set,
                                'TGFb',
                                'target_pathway',
                                ['idx', 'target_pathway', 'gene']
@@ -283,7 +283,7 @@ def run_satija_evaluation(embedding_dir, out_dir_label, model_family = 'gpformer
 ##############################################
 
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq'
 output_dir = os.path.join(root_dir, 'evaluation_metrics')
 
 emb = load_from_disk(os.path.join(root_dir, 'run_1/output_global/embeddings/train_set'))
@@ -292,7 +292,7 @@ train_idx = emb['idx']
 emb = load_from_disk(os.path.join(root_dir, 'run_1/output_global/embeddings/test_set'))
 test_idx = emb['idx']
 
-topk_genes = pd.read_pickle('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/top_k_genes.pkl')
+topk_genes = pd.read_pickle('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/top_k_genes.pkl')
 
 
 ##############################################

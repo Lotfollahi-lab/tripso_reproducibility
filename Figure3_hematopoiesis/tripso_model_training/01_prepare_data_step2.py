@@ -11,7 +11,7 @@ ensembl_dict = pd.read_pickle(ENSEMBL_DICTIONARY_FILE)
 ##############################################
 print(' ------- Wrangle MNC ------- ')
 ##############################################
-mnc = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/mnc.h5ad')
+mnc = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/mnc.h5ad')
 
 print('mnc.X max', mnc.X.max())
 
@@ -98,7 +98,7 @@ mnc.write_h5ad('data/processed/mnc.h5ad')
 # print(' ------- Wrangle Wrangle CD34+ in vivo dataset ------- ')
 ##############################################
 
-cd34 = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/cd34.h5ad')
+cd34 = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/cd34.h5ad')
 
 
 print('cd34.X max', cd34.X.max())
@@ -185,7 +185,7 @@ cd34.write_h5ad('data/processed/cd34.h5ad')
 print(' ------- Wrangle cord blood dataset ------- ')
 ##############################################
 
-cb = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/cb.h5ad')
+cb = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/cb.h5ad')
 
 print('cb.X max', cb.X.max())
 
@@ -198,7 +198,7 @@ cb.write_h5ad('data/processed/cb.h5ad')
 print(' ------- Wrangle in vitro HSCs ------- ')
 ##############################################
 
-hsc = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/sakurai_hsc.h5ad')
+hsc = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/sakurai_hsc.h5ad')
 
 hsc.obs['tissue'] = 'CB_in vitro_2'
 
@@ -209,7 +209,7 @@ hsc.write_h5ad('data/processed/sakurai_hsc.h5ad')
 print(' ------- Wrangle Zeng dataset ------- ')
 # ##############################################
 
-zeng = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/zeng.h5ad')
+zeng = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/zeng.h5ad')
 
 
 zeng.obs['tissue'] = np.where(
@@ -275,7 +275,7 @@ print(' ------- Wrangle Li dataset ------- ')
 ##############################################
 
 
-li = sc.read_h5ad('/nfs/team361/mm58/gpformer_reproducibility_old/HSC/data/processed/hojun.h5ad')
+li = sc.read_h5ad('/nfs/team361/mm58/tripso_reproducibility_old/HSC/data/processed/hojun.h5ad')
 
 li.obs['study'] = 'Li'
 

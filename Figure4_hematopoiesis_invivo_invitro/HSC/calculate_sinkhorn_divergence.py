@@ -1,5 +1,5 @@
-from gplearner.Metrics.metrics import evaluate_emd_ref_vs_query
-from gplearner.Utils.utils import sample_cells
+from tripso.Metrics.metrics import evaluate_emd_ref_vs_query
+from tripso.Utils.utils import sample_cells
 
 import scanpy as sc
 import anndata as ad
@@ -10,7 +10,7 @@ import os
 import argparse
 
 import jax.numpy as jnp
-from gplearner.Metrics.metrics import compute_sinkhorn
+from tripso.Metrics.metrics import compute_sinkhorn
 
 
 # ===========================================

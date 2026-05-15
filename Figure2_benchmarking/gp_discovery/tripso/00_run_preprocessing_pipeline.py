@@ -3,9 +3,9 @@ from typing import List, Union, Optional
 import os
 import click
 
-from prepare_adata import prepare_adata
+from clean_adata import prepare_adata
 from filter_hvg import filter_hvg
-from tokenize_dataset import tokenize_dataset
+from tokenize_adata import tokenize_dataset
 
 def prepare_and_tokenize(
     adata_fn: Union[str, os.PathLike],

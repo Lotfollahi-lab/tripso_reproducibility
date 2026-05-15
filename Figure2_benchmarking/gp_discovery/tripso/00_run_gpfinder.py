@@ -1,8 +1,8 @@
 import argparse
 import os
 import pandas as pd
-import gplearner
-from gplearner.Train.training_flexi import run_training_from_select_gps
+import tripso
+from tripso.Train.training_flexi import run_training_from_select_gps
 
 # Model training parameters
 TISSUE = "pert"
@@ -59,7 +59,7 @@ def main():
         print(f"Checkpoint found in {OUTPUT_DIR}. Skipping base model training.")
     else:
         # Train Base Model
-        gplearner.train(
+        tripso.train(
             dataset_path=dataset_fn,
             gpdb_path=GPDB_PATH,
             output_dir=OUTPUT_DIR,
@@ -81,7 +81,7 @@ def main():
             data_seed=0,
             all_genes=ALL_GENES,
             gp_latent_size=256,
-            use_gf_embeddings="gf-12L-95M-i4096",
+            use_gene_embeddings="gf-12L-95M-i4096",
             use_flash=True,
             use_pos_emb="sin_cos",
             warmup=10,
@@ -135,7 +135,7 @@ def main():
                 gp_latent_size=256,
                 n_heads=8,
                 calc_gp_loss=False,
-                use_gf_embeddings="gf-12L-95M-i4096", # from scratch
+                use_gene_embeddings="gf-12L-95M-i4096", # from scratch
                 precision='bf16-mixed',
             )
     

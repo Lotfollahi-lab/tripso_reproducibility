@@ -10,7 +10,7 @@ import Spectra as spc
 from Spectra import Spectra_util as spc_tl
 
 # from datasets import load_from_disk
-# from gplearner.Evaluate.downstream import gpEval
+# from tripso.Evaluate.downstream import gpEval
 
 # set seed
 np.random.seed(0)
@@ -23,10 +23,10 @@ torch.manual_seed(0)
 # Load gene set dictionary
 ################################################
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/spectra/run_1'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/spectra/run_1'
 
 gpdb = pd.read_csv(
-    '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv'
+    'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv'
     )
 
 
@@ -44,7 +44,7 @@ obs_key = 'cell_type' #indicat the column name for the dataframe in adata.obs wh
 # nb if using cell-type specific markers these need to match those in gene set dictionary
 
 # load adata
-adata = sc.read_h5ad('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/data/Jiang.h5ad')
+adata = sc.read_h5ad('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/data/Jiang.h5ad')
 adata.obs_names_make_unique()
 
 # Normalize and log transform
@@ -52,7 +52,7 @@ sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
 
 # keep union of HVG and GP genes 
-adata_ctrl = sc.read_h5ad('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_h5ad/perturbseq_gp_genes.h5ad')
+adata_ctrl = sc.read_h5ad('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/data/processed/input_h5ad/perturbseq_gp_genes.h5ad')
 adata_ctrl.obs_names_make_unique()
 
 # Only keep TGFb and TNFa cells

@@ -4,8 +4,8 @@ import numpy as np
 from datasets import load_from_disk
 import os
 
-adata = sc.read_h5ad('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/data/Jiang.h5ad')
-gpdb = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv')
+adata = sc.read_h5ad('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/data/Jiang.h5ad')
+gpdb = pd.read_csv('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/gpdb_progeny_tnfa_tgfb.csv')
 
 sc.pp.normalize_total(adata, target_sum=1e4)
 sc.pp.log1p(adata)
@@ -25,7 +25,7 @@ adata_scores = sc.AnnData(
 # split in train/val/test
 # get reference indices
 
-root_dir = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/02.1_benchmarking_repeat/perturbseq'
+root_dir = 'tripso_reproducibility/02.1_benchmarking_repeat/perturbseq'
 output_dir = os.path.join(root_dir, 'evaluation_metrics')
 
 emb = load_from_disk(os.path.join(root_dir, 'run_1/output_global/embeddings/train_set'))

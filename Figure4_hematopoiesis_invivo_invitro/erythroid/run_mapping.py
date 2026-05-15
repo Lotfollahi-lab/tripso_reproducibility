@@ -7,13 +7,13 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import anndata as ad
 from datasets import load_from_disk, concatenate_datasets
-from gplearner.Evaluate.optimal_transport import (
+from tripso.Evaluate.optimal_transport import (
     compute_centroid_mapping,
     make_contingency_table,
     plot_umap_with_centroids
 )
 
-from gplearner.Utils.utils import sample_cells
+from tripso.Utils.utils import sample_cells
 
 def compute_unbalanced_ot(gp, epsilon, cluster_algo, output_dir, resolution=1, threshold=1e-12, num_clusters = 50, tau = 0.999, load_train = True, num_cells = 100):
     if load_train:
@@ -204,7 +204,7 @@ def main():
     
     args = parser.parse_args()
     
-    gpdb = pd.read_csv('/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.4_HSC_fix_hvg/gpdb_tf.csv')
+    gpdb = pd.read_csv('tripso_reproducibility/04.4_HSC_fix_hvg/gpdb_tf.csv')
     gpx = ['gene_encoder_cls', 'cell_token'] + gpdb.columns.tolist()
     
     if not os.path.exists(args.output_dir):

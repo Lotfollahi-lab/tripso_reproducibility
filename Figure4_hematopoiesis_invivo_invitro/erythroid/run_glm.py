@@ -29,7 +29,7 @@ set_seed(0)
 # -----------------------------------------------------------
 
 def get_path(training_split, run, output_name = 'global'):
-    base_path = '/lustre/scratch126/cellgen/lotfollahi/mm58/gplearner_reproducibility/04.5_HSC_post_qc'
+    base_path = 'tripso_reproducibility/04.5_HSC_post_qc'
     return f'{base_path}/{run}_by_study/output_{output_name}/ablation/with_gp_ablation/{training_split}_set.h5ad'
 
 
