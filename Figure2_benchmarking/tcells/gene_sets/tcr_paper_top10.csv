@@ -1,0 +1,11 @@
+gene,category,rank,n_total_de_genes,n_downstream,ontarget_effect_size,n_cells_total,n_cells_stim8hr
+CD3E,known regulators,1,5711,5710,-17.891807119280895,449,234
+LAT,known regulators,2,5536,5535,-17.262825348106805,940,469
+PLCG1,known regulators,3,5033,5032,-14.101124295570235,858,421
+ZAP70,known regulators,4,5022,5021,-12.174402170204049,285,144
+LCP2,known regulators,5,4982,4981,-7.147499177948063,297,153
+VAV1,known regulators,6,4898,4897,-15.097187610756944,918,504
+CD247,known regulators,7,4330,4329,-11.933472010237974,730,412
+BCL10,known regulators,8,3456,3455,-13.113211002631488,1557,687
+ITK,known regulators,9,3393,3392,-2.7816254529259905,1095,517
+ATP2A2,putative regulators,10,3260,3259,-15.645571410880336,516,248

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------
+# Concatenate all worker part_*.h5ad into ONE raw-count subset .h5ad.
+# Holds the whole ~3.8M-cell subset in RAM (~110 GB), same as the reduce step,
+# so this runs on hugemem (>196 GB). Not a head-node job.
+#
+# Submit:  bsub < submit_save_subset.bsub
+# ---------------------------------------------------------------------------
+#BSUB -J tahoe_save_subset
+#BSUB -G team361
+#BSUB -q normal
+#BSUB -n 4
+#BSUB -W 6:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>256000]"
+#BSUB -R "rusage[mem=256000]"
+#BSUB -M 256000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/save-subset-%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/save-subset-%J.err
+
+set -euo pipefail
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+
+PROJ=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+SCRIPT_DIR=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/fetch_and_preprocess
+mkdir -p "$PROJ/logs"
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?} | saving single subset h5ad"
+
+python "$SCRIPT_DIR/save_subset_h5ad.py" \
+  --parts-dir "$PROJ/hvg_parts" \
+  --out "$PROJ/tahoe_subset_moa147_dmso_10pct.h5ad" \
+  --hvg-table "$PROJ/hvg_out/hvg_table.csv"
+
+if command -v my-job-stats >/dev/null 2>&1; then
+  my-job-stats -a -n -s
+fi

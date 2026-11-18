@@ -53,7 +53,7 @@ def write_gene_embeddings(gp):
     emb_file_name = f"{gp}_gene_embeddings_{'_'.join(cd34_ct)}"
         
     shutil.move(os.path.join(output_dir, emb_file_name), 
-                os.path.join(target_dir, "cd34_immature_b_large_pre_b"))
+                os.path.join(target_dir, "cd34_proB"))
     
     # (2) in MNC
     data_dir = os.path.join(root_dir, '../data/processed/mnc')
@@ -84,7 +84,7 @@ def write_gene_embeddings(gp):
     # move saved embeddings to target directory
     emb_file_name = f"{gp}_gene_embeddings_{'_'.join(mnc_ct)}"
     shutil.move(os.path.join(output_dir, emb_file_name),
-                os.path.join(target_dir, "mnc_immature_b_large_pre_b"))
+                os.path.join(target_dir, "mnc_proB"))
 
 
     

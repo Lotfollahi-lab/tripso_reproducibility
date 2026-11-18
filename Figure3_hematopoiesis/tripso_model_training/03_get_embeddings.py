@@ -3,8 +3,8 @@ import os
 import pandas as pd
 
 # Directory paths for loading/saving 
-root_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
-data_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_base") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -87,4 +87,4 @@ gp_downstream = tripso.gpEval(
     seed = 2,
 )
 
-gp_downstream.test_random_baseline('tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/joint_gp_genes.h5ad')
+gp_downstream.test_random_baseline('tripso_reproducibility/04.5_HSC_post_qc/data/processed/joint_gp_genes.h5ad')

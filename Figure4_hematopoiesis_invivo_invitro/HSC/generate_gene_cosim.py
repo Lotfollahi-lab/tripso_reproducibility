@@ -5,8 +5,8 @@ import numpy as np
 import shutil
 
 # Directory paths for loading/saving 
-root_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study'
-data_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/data/processed/input_dataset'
+root_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study'
+data_dir = 'tripso_reproducibility/04.5_HSC_post_qc/data/processed/input_dataset'
 
 output_dir = os.path.join(root_dir, "output_global") 
 gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
@@ -14,7 +14,7 @@ gpdb_path = os.path.join(root_dir, '../gpdb_tf.csv')
 
 gpdb = pd.read_csv(gpdb_path)
 
-target_dir = 'tripso_reproducibility/04.4_HSC_fix_hvg/run_1_by_study/output_global/gene_embedding_analysis'
+target_dir = 'tripso_reproducibility/04.5_HSC_post_qc/run_1_by_study/output_global/gene_embedding_analysis'
 
 
 for gp in ['PI3K']:

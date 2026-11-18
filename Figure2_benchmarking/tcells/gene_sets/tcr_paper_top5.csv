@@ -1,0 +1,6 @@
+gene,category,rank,n_total_de_genes,n_downstream,ontarget_effect_size,n_cells_total,n_cells_stim8hr
+CD3E,known regulators,1,5711,5710,-17.891807119280895,449,234
+LAT,known regulators,2,5536,5535,-17.262825348106805,940,469
+PLCG1,known regulators,3,5033,5032,-14.101124295570235,858,421
+ZAP70,known regulators,4,5022,5021,-12.174402170204049,285,144
+LCP2,known regulators,5,4982,4981,-7.147499177948063,297,153
