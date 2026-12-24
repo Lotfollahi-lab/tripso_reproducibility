@@ -1,7 +1,12 @@
 ## Build gp_curated.csv: CollecTRI regulons of literature-selected haematopoietic TFs.
 ## Output is wide: one column per GP (GP_<TF>), first row is the TF itself, followed
 ## by its CollecTRI targets in CollecTRI order; columns sorted by size (desc), ties
-## alphabetical. Filtered downstream by 00.1_make_gpdb.ipynb -> gpdb_tf.csv.
+## alphabetical.
+##
+## The shipped gp_curated.csv is byte-identical to
+## Figure3_hematopoiesis/tripso_model_training/gp_nw_all.csv (input of 00_make_gp_file.ipynb
+## -> gpdb_tf.csv, Fig 3/4) and has the same content as SuppNote_ablations/*/gpdb_multi_tf.csv
+## (the ablations' gpdb, saved with a UTF-8 BOM).
 ##
 ## Usage: Rscript 00.0_get_regulons.R [out_file]   (default: gp_curated.csv)
 ##
