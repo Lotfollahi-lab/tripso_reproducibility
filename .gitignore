@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Custom files
+_Tripso combined (1).pdf
+PROVENANCE.tsv
+environments_internal.md

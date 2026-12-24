@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------
+# Tahoe-100M MoA-downsample: REDUCE stage.
+# Concatenates all worker part_*.h5ad and computes seurat_v3 HVGs (batch-aware
+# by cell line) on the raw-count subset. This holds the whole subset in RAM, so
+# request generously: ~256 GB is comfortable for a few-million-cell subset
+# (scale up if you raised --subsample-frac).
+#
+# Submit standalone:  bsub < submit_hvg_reduce.bsub
+# Or chained after the array (preferred): see submit_all.sh
+# ---------------------------------------------------------------------------
+#BSUB -J tahoe_hvg_reduce
+#BSUB -G team361
+#BSUB -q hugemem
+#BSUB -n 8
+#BSUB -W 12:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>256000]"
+#BSUB -R "rusage[mem=256000]"
+#BSUB -M 256000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/hvg-reduce-%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/hvg-reduce-%J.err
+
+set -euo pipefail
+source ~/.secrets/hf_token
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+
+# scikit-misc (seurat_v3 loess backend) is installed in a local --target dir
+# because the shared venv above is read-only. Layer it on top of the venv.
+export PYTHONPATH=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/pylibs:${PYTHONPATH:-}
+
+PROJ=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+SCRIPT_DIR=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/fetch_and_preprocess
+META_DIR=$PROJ/tahoe_meta
+PARTS_DIR=$PROJ/hvg_parts
+OUT_DIR=$PROJ/hvg_out
+mkdir -p "$OUT_DIR" "$PROJ/logs"
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?} | reducing parts in $PARTS_DIR"
+
+python "$SCRIPT_DIR/build_subset_hvg.py" \
+  --mode reduce \
+  --meta-dir "$META_DIR" \
+  --parts-dir "$PARTS_DIR" \
+  --out-dir "$OUT_DIR" \
+  --n-top-genes 3000 \
+  --drop-unsymboled-genes \
+  --batch-key cell_line_id plate
+  # append --save-subset to also write the concatenated raw-count AnnData (large)
+
+if command -v my-job-stats >/dev/null 2>&1; then
+  my-job-stats -a -n -s
+fi

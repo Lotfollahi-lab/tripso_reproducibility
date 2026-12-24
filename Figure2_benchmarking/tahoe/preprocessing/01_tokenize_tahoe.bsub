@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Step 01 - tokenize the full Tahoe subset (CPU; pp_and_tokenize loads the full
+# AnnData into RAM, then chunks + tokenizes with Geneformer). Hugemem.
+# CPU job -> submit from farm22 AFTER step 00 finishes:
+#   ssh farm22-head1 'bash -lc "bsub < .../01_tokenize_tahoe.bsub"'
+#BSUB -J tahoe_tokenize
+#BSUB -G team361
+#BSUB -q normal
+#BSUB -n 8
+#BSUB -W 12:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>200000] rusage[mem=200000]"
+#BSUB -M 200000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/01-tokenize-%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/01-tokenize-%J.err
+
+set -euo pipefail
+mkdir -p /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+cd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?}"
+python 01_tokenize_tahoe.py
+
+command -v my-job-stats >/dev/null 2>&1 && my-job-stats -a -n -s || true

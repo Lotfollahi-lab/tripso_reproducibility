@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Step 00 - add n_counts + set var_names=gene_symbol -> *_prepped.h5ad.
+# CPU hugemem job: loads the full ~3.8M-cell / 5.5B-nnz subset into RAM (~80-120 GB).
+# CPU job -> submit from farm22 (tiger22 has no 'normal' queue):
+#   ssh farm22-head1 'bash -lc "bsub < .../00_prep_for_tokenizer.bsub"'
+#BSUB -J tahoe_prep
+#BSUB -G team361
+#BSUB -q normal
+#BSUB -n 4
+#BSUB -W 6:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>200000] rusage[mem=200000]"
+#BSUB -M 200000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/00-prep-%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/00-prep-%J.err
+
+set -euo pipefail
+mkdir -p /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+cd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?}"
+python 00_prep_for_tokenizer.py
+
+command -v my-job-stats >/dev/null 2>&1 && my-job-stats -a -n -s || true

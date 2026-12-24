@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------
+# Tahoe-100M MoA-downsample: WORKER stage (LSF job array).
+# Each array element streams a contiguous range of Parquet shards from the HF
+# Hub, filters by MoA + subsamples, and writes one part .h5ad. Tiny memory per
+# task (a few GB); the array width is the parallelism knob.
+#
+# IMPORTANT: the array range [1-100] below MUST equal NTASKS in the body.
+# Edit the two #BSUB -cwd / -o / -e paths if your project dir differs.
+#
+# Submit:   bsub < submit_hvg_worker.bsub
+# (or use submit_all.sh to chain the reduce job automatically)
+# ---------------------------------------------------------------------------
+#BSUB -J "tahoe_hvg[1-100]%10"
+#BSUB -G team361
+#BSUB -q normal
+#BSUB -n 8
+#BSUB -W 8:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>24000]"
+#BSUB -R "rusage[mem=24000]"
+#BSUB -M 24000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/hvg-worker-%J-%I.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe/logs/hvg-worker-%J-%I.err
+
+set -euo pipefail
+source ~/.secrets/hf_token
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+
+PROJ=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/tahoe
+SCRIPT_DIR=/lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/fetch_and_preprocess
+META_DIR=$PROJ/tahoe_meta          # output of fetch_metadata.py
+PARTS_DIR=$PROJ/hvg_parts
+mkdir -p "$PARTS_DIR" "$PROJ/logs"
+
+# ---- shard-range arithmetic from the array index --------------------------
+TOTAL_SHARDS=3388
+NTASKS=100                           # must match the [1-100] array range above
+SHARDS_PER_TASK=$(( (TOTAL_SHARDS + NTASKS - 1) / NTASKS ))
+START=$(( (LSB_JOBINDEX - 1) * SHARDS_PER_TASK ))
+END=$(( LSB_JOBINDEX * SHARDS_PER_TASK ))
+if [ "$END" -gt "$TOTAL_SHARDS" ]; then END=$TOTAL_SHARDS; fi
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?} idx ${LSB_JOBINDEX:-?} | shards [$START,$END)"
+
+python "$SCRIPT_DIR/build_subset_hvg.py" \
+  --mode worker \
+  --repo-id tahoebio/Tahoe-100M \
+  --meta-dir "$META_DIR" \
+  --out-dir "$PARTS_DIR" \
+  --shard-start "$START" --shard-end "$END" \
+  --keep-control DMSO_TF \
+  --subsample-frac 0.10 \
+  --nproc "${LSB_DJOB_NUMPROC:-8}" \
+  --seed-salt tahoe_hvg_v1
+
+if command -v my-job-stats >/dev/null 2>&1; then
+  my-job-stats -a -n -s
+fi

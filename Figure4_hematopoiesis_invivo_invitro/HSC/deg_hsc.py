@@ -26,7 +26,7 @@ import scanpy as sc
 import anndata as ad
 
 cd34 = sc.read_h5ad(
-    'tripso_reproducibility/04.4_HSC_fix_hvg/data/raw/CD34_RNA_98266cells_to_share.h5ad'
+    'tripso_reproducibility/04.5_HSC_post_qc/data/raw/CD34_RNA_98266cells_to_share.h5ad'
 )
 
 cd34.X = cd34.layers['log_counts']

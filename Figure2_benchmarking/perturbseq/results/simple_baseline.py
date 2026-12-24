@@ -43,6 +43,12 @@ def pp_scalar(adata, gp, idx_to_keep = None, filter_var = None, str_to_match = N
             adata = adata[adata.obs['idx'].isin(idx_to_keep)]
         else:
             adata = adata[adata.obs.index.isin(idx_to_keep)]
+            
+    # for ssGSEA, remove cells with NaNs
+    n0 = adata.shape[0]
+    adata = adata[~np.isnan(adata.X).any(axis=1)]
+    n1 = adata.shape[0]
+    print(f'Filtered {n0 - n1} cells with NaNs from {gp} data')
     
     return adata
 
@@ -294,25 +300,48 @@ test_idx = emb['idx']
 
 topk_genes = pd.read_pickle('tripso_reproducibility/02.1_benchmarking_repeat/perturbseq/top_k_genes.pkl')
 
+# ##############################################
+# # score genes
+# ##############################################
+
+# run_satija_evaluation(
+#     os.path.join(root_dir, 'baselines/score_genes'),
+#     'score_genes',
+#     model_family = 'expimap',
+
+# )
+
+
+# ##############################################
+# # Log expr
+# ##############################################
+
+# run_satija_evaluation(
+#     os.path.join(root_dir, 'baselines/log_expr'),
+#     'log_expr'
+# )
+
+
 ##############################################
-# score genes
+# ssGSEA
 ##############################################
 
 run_satija_evaluation(
-    os.path.join(root_dir, 'baselines/score_genes'),
-    'score_genes',
+    os.path.join(root_dir, 'baselines/ssgsea'),
+    'ssgsea',
     model_family = 'expimap',
 
 )
 
 
-##############################################
-# Log expr
-##############################################
+# ##############################################
+# # AUCell
+# ##############################################
 
-run_satija_evaluation(
-    os.path.join(root_dir, 'baselines/log_expr'),
-    'log_expr'
-)
+# run_satija_evaluation(
+#     os.path.join(root_dir, 'baselines/aucell'),
+#     'aucell',
+#     model_family='expimap'
+# )
 
 

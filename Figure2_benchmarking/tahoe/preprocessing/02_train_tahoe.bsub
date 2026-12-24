@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Step 02 - full Base + Global training on a single H200 (bf16-mixed + flash-attn).
+# Submit AFTER step 01 finished:
+#   bsub < 02_train_tahoe.bsub
+# For multi-GPU scaling switch -q to training-parallel and request num>1 GPUs
+# (the trainer uses ddp_find_unused_parameters_true).
+#BSUB -J tahoe_train
+#BSUB -G s10396
+#BSUB -q training-parallel
+#BSUB -gpu "num=1:gmem=80G:mode=exclusive_process:gmodel=NVIDIAH200"
+#BSUB -n 12
+#BSUB -W 72:00
+#BSUB -R "span[hosts=1]"
+#BSUB -R "select[mem>120000] rusage[mem=120000]"
+#BSUB -M 120000
+#BSUB -cwd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+#BSUB -o /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/02-train-%J.out
+#BSUB -e /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs/02-train-%J.err
+
+set -euo pipefail
+mkdir -p /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe/logs
+module load cuda-12.1.1 || true
+source /software/cellgen/team292/mm58/venvs/tripso_env_2026/bin/activate
+cd /lustre/scratch126/cellgen/lotfollahi/ha11/tripso/10_revisions_tahoe
+
+echo "Host: $(hostname) | Job ${LSB_JOBID:-?}"
+nvidia-smi || true
+python 02_train_tahoe.py --stage both
+
+command -v my-job-stats >/dev/null 2>&1 && my-job-stats -a -n -s || true

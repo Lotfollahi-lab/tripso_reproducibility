@@ -1,0 +1,19 @@
+#!/bin/bash
+#BSUB -q normal
+#BSUB -G team292 # groupname for billing
+#BSUB -o %J_expr.out # output file
+#BSUB -e %J_expr.err # error file
+#BSUB -M 60G  # RAM memory part 2. Default: 100MB
+#BSUB -R 'select[mem>60G] rusage[mem=60G]' # RAM memory part 1. Default: 100MB
+#BSUB -n 4 # number of cores
+
+# activate conda environment
+source ~/.bashrc
+module load  cuda-12.1.1 
+
+source /software/cellgen/team292/mm58/venvs/lightning2/bin/activate
+
+# run main script
+python log_norm_expr.py
+
+echo "Finished log"
