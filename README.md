@@ -6,7 +6,7 @@ Code to reproduce the analyses and figures of the Tripso manuscript.
 
 Tripso was previously named **gplearner**, and its GP discovery module **GPFinder**.
 
-- Most analyses were run with [gplearner](https://github.com/Lotfollahi-lab/gplearner) at commit `f28237f`.
+- Most analyses were run with [gplearner](https://github.com/Lotfollahi-lab/gplearner) at commit `f28237f` (this mainly matters for syntax changes)
 - Analyses added during revision use the `main` branch of [tripso](https://github.com/Lotfollahi-lab/tripso).
 
 Scripts in this repository import `tripso`. Older scripts were updated only for the package rename.
